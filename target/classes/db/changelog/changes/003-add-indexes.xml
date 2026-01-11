@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+           http://www.liquibase.org/xml/ns/dbchangelog
+           http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="003-add-indexes" author="wallet-service">
+
+        <createIndex indexName="idx_wallet_tx_wallet_id"
+                     tableName="wallet_transactions">
+            <column name="wallet_id"/>
+        </createIndex>
+
+        <!-- Enables idempotency -->
+        <createIndex indexName="ux_wallet_tx_idempotency"
+                     tableName="wallet_transactions"
+                     unique="true">
+            <column name="wallet_id"/>
+            <column name="idempotency_key"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>
